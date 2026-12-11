@@ -26,12 +26,6 @@ curl -fsSL https://raw.githubusercontent.com/Rontechie/phoenix/main/pull.sh | ba
 ```
 
 
-## requirements
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-
 ## key bindings
 
 | shortcut | action |
