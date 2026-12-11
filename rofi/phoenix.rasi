@@ -1,0 +1,164 @@
+
+
+
+
+
+
+
+
+
+
+
+
+configuration {
+    modi: "drun,run,window";
+    show-icons: true;
+    drun-display-format: "{name}";
+    display-drun: "";
+    display-run: "";
+    display-window: "";
+    window-format: "{c}  {t}";
+}
+
+* {
+    
+    bg:        #040807;
+    bg-alt:    #0d1514;
+    fg:        #cfe7e3;
+    fg-muted:  #9fb5b1;
+    accent:    #a8f0e8;
+    on-accent: #00201d;
+    outline:   #3f4947;
+    scrim:     #00000080;
+
+    font: "Rubik 12";
+    background-color: transparent;
+    text-color: @fg;
+    margin: 0;
+    padding: 0;
+    spacing: 0;
+}
+
+@import "~/.local/state/phoenix/rofi-colors.rasi"
+@import "~/.local/state/phoenix/rofi-font.rasi"
+
+window {
+    location: center;
+    anchor: center;
+    width: 700px;
+    background-color: @bg;
+    border-radius: 20px;
+    border: 0;
+}
+
+mainbox {
+    children: [ header, listview ];
+    spacing: 0;
+}
+
+
+header {
+    orientation: horizontal;
+    children: [ inputbar, mode-switcher ];
+    spacing: 16px;
+    padding: 64px 40px 64px 40px;
+    background-color: @bg-alt;
+    background-image: url("~/.local/state/phoenix/rofi-banner.jpg", width);
+    border-radius: 20px 20px 0 0;
+    expand: false;
+}
+
+inputbar {
+    orientation: horizontal;
+    children: [ textbox-search, entry ];
+    spacing: 6px;
+    expand: true;
+    background-color: transparent;
+}
+
+textbox-search {
+    expand: false;
+    str: "";
+    font: "Material Symbols Rounded 18";
+    padding: 11px;
+    border-radius: 100%;
+    background-color: @scrim;
+    text-color: @fg;
+    vertical-align: 0.5;
+    horizontal-align: 0.5;
+}
+
+entry {
+    padding: 12px 18px;
+    border-radius: 100%;
+    background-color: @scrim;
+    text-color: @fg;
+    placeholder: "Search";
+    placeholder-color: @fg-muted;
+    cursor-color: @accent;
+}
+
+mode-switcher {
+    expand: false;
+    spacing: 8px;
+    background-color: transparent;
+}
+
+button {
+    font: "Material Symbols Rounded 18";
+    padding: 11px 12px;
+    border-radius: 100%;
+    background-color: @scrim;
+    text-color: @fg;
+    horizontal-align: 0.5;
+    vertical-align: 0.5;
+}
+button selected {
+    background-color: @accent;
+    text-color: @on-accent;
+}
+button.normal.normal, button.alternate.normal {
+    background-color: @scrim;
+}
+
+
+listview {
+    lines: 7;
+    columns: 1;
+    fixed-height: true;
+    scrollbar: false;
+    spacing: 6px;
+    padding: 20px 20px 20px 20px;
+    border-radius: 0 0 20px 20px;
+    background-color: @bg;
+}
+
+element {
+    orientation: horizontal;
+    padding: 8px 12px;
+    spacing: 14px;
+    border-radius: 100%;
+    background-color: transparent;
+    text-color: @fg;
+}
+element normal.normal, element alternate.normal {
+    background-color: transparent;
+    text-color: @fg;
+}
+element selected.normal, element selected.active, element selected.urgent {
+    background-color: @accent;
+    text-color: @on-accent;
+}
+element-icon {
+    size: 28px;
+    vertical-align: 0.5;
+    background-color: transparent;
+}
+element-text {
+    vertical-align: 0.5;
+    background-color: transparent;
+    text-color: inherit;
+}
+
+message { padding: 12px 20px; background-color: @bg; }
+textbox { text-color: @fg-muted; }

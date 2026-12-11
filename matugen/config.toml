@@ -1,0 +1,5 @@
+[config]
+
+[templates.phoenix]
+input_path = "~/.config/quickshell/phoenix/matugen/phoenix-colors.json"
+output_path = "~/.local/state/phoenix/colors.json"
