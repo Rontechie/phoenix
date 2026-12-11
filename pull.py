@@ -176,7 +176,7 @@ def wizard():
     if not sys.stdin.isatty():
         raise InstallError("An interactive terminal is required.")
     print()
-    picked = menu("What should be installed?",
+    picked = menu("packages to be installed",
                   [label for _, label in COMPONENTS], True)
     selected = [key for i, (key, _) in enumerate(COMPONENTS) if i in picked]
 
