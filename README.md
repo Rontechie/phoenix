@@ -32,24 +32,6 @@ curl -fsSL https://raw.githubusercontent.com/Rontechie/phoenix/main/pull.sh | ba
   <tr>
     <td width="50%" valign="top">
 
-**system**
-
-- linux
-- wayland compositor
-
-    </td>
-    <td width="50%" valign="top">
-
-**dependencies**
-
-- quickshell
-- qt 6
-- python 3
-
-    </td>
-  </tr>
-</table>
-
 ## key bindings
 
 | shortcut | action |
@@ -64,7 +46,7 @@ curl -fsSL https://raw.githubusercontent.com/Rontechie/phoenix/main/pull.sh | ba
 ## ipc reference
 
 ```sh
-qs -c phoenix ipc call <target> <function> [argument]
+qs -c ~/.local/share/phoenix ipc call <target> <function> [argument]
 ```
 
 | target | functions |
