@@ -8,7 +8,7 @@ local terminal = "kitty" -- fallback only; SUPER+Return uses the terminal set in
 local home     = os.getenv("HOME")
 
 -- phoenix is launched by path, so IPC calls need the same selector
-local shellDir = home .. "/phoenix/dots"
+local shellDir = home .. "/.local/share/phoenix"
 local qs       = "qs -p " .. shellDir
 local function shell(target, fn) return hl.dsp.exec_cmd(qs .. " ipc call " .. target .. " " .. fn) end
 
@@ -35,7 +35,7 @@ hl.on("hyprland.start", function()
 
     -- phoenix: bar, dock, wallpaper, launcher, sidebar and the notification daemon.
     -- Stop mako / dunst / swaync, only one daemon can own org.freedesktop.Notifications.
-    hl.exec_cmd("qs -c ~/phoenix/dots")
+    hl.exec_cmd("qs -c ~/.local/share/phoenix")
 end)
 
 -- Built from source instead of hyprpm? Load the .so by absolute path:
@@ -240,8 +240,7 @@ hl.bind(mainMod .. " + ALT + return",   hl.dsp.exec_cmd(terminal)) -- works even
 hl.bind(mainMod .. " + E",              shell("apps", "files"))
 hl.bind(mainMod .. " + D",          shell("launcher", "toggle"))
 hl.bind(mainMod .. " + W",              shell("wallpaper", "toggle"))
-hl.bind(mainMod .. " + N",              shell("sidebarRight", "toggle"))
---hl.bind(mainMod .. " + D",              shell("dashboard", "toggle"))
+hl.bind(mainMod .. " + Space",              shell("sidebarRight", "toggle"))
 hl.bind(mainMod .. " + I",              shell("settings", "toggle"))
 hl.bind(mainMod .. " + B",              shell("bar", "cycle"))
 hl.bind(mainMod .. " + SHIFT + C",      hl.dsp.exec_cmd("hyprpicker -a"))
